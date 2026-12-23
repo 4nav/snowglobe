@@ -72,3 +72,18 @@ button {
   color: white;
   text-shadow: 0 1px 3px #000;
 }
+
+.weather {
+  position: fixed;
+  right: 32px;
+  top: 64px;
+  display: flex;
+  gap: 16px;
+}
+
+.weather button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}

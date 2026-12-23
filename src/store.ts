@@ -11,6 +11,8 @@ export type VillageObject = {
 
 export type Time = "morning" | "sunset" | "night";
 
+export type Weather = "clear" | "snow" | "blizzard";
+
 type State = {
   shakes: number;
   shake: () => void;
@@ -26,6 +28,10 @@ type State = {
   reset: () => void;
   time: Time;
   setTime: (t: Time) => void;
+  weather: Weather;
+  setWeather: (w: Weather) => void;
+  wind: number;
+  setWind: (n: number) => void;
 };
 
 const item = (
@@ -102,6 +108,10 @@ export const useStore = create<State>()(
       reset: () => set({ objects: STARTER, selectedId: null }),
       time: "night",
       setTime: (t) => set({ time: t }),
+      weather: "snow",
+      setWeather: (w) => set({ weather: w }),
+      wind: 0,
+      setWind: (n) => set({ wind: n }),
     }),
     { name: "snowglobe", partialize: (s) => ({ objects: s.objects }) },
   ),

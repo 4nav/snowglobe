@@ -1,7 +1,9 @@
 import { Clone, useGLTF } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
 import { useStore, type VillageObject } from "../store";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Cabin from "./Cabin";
+import type { Group } from "three";
 
 function Model({ type }: { type: string }) {
   const { scene } = useGLTF(`/models/${type}.glb`);
@@ -11,6 +13,23 @@ function Model({ type }: { type: string }) {
 function Placed({ id, type, position, rotation, scale }: VillageObject) {
   const selected = useStore((s) => s.selectedId === id);
   const dark = useStore((s) => s.time === "night" || s.time === "sunset");
+  const body = useRef<Group>(null);
+  const lift = useRef(0);
+
+  useFrame(({ clock }, dt) => {
+    const storm =
+      useStore.getState().weather === "blizzard" && type !== "cabin";
+    lift.current +=
+      ((storm ? 1 : 0) - lift.current) * Math.min(1, dt * (storm ? 0.4 : 1.5));
+    const a = lift.current ** 2;
+    const t = clock.elapsedTime + position[0] * 5 + position[2] * 3;
+    body.current!.position.set(
+      (Math.sin(1.8 * t) * 0.5 - position[0] * 0.3) * a,
+      (1 + Math.sin(t * 1.3) * 0.4) * a,
+      (Math.cos(t * 1.8) * 0.5 - position[2] * 0.3) * a,
+    );
+    body.current!.rotation.set(Math.sin(t * 2) * a, 0, Math.cos(t * 1.6) * a);
+  });
 
   return (
     <group
@@ -28,9 +47,11 @@ function Placed({ id, type, position, rotation, scale }: VillageObject) {
           distance={2.5}
         />
       )}
-      <group rotation-y={rotation} scale={scale}>
-        {type === "cabin" ? <Cabin /> : <Model type={type} />}
-      </group>{" "}
+      <group ref={body}>
+        <group rotation-y={rotation} scale={scale}>
+          {type === "cabin" ? <Cabin /> : <Model type={type} />}
+        </group>
+      </group>
       {selected && (
         <mesh position-y={0.03} rotation-x={-Math.PI / 2}>
           <ringGeometry args={[0.35, 0.4, 32]} />

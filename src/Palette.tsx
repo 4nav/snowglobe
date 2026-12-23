@@ -12,6 +12,7 @@ const ITEMS = [
 export default function Palette() {
   const selected = useStore((s) => s.selectedType);
   const select = useStore((s) => s.setSelectedType);
+  const reset = useStore((s) => s.reset);
   return (
     <div className="palette">
       {ITEMS.map((i) => (
@@ -23,6 +24,7 @@ export default function Palette() {
           {i.label}
         </button>
       ))}
+      <button onClick={reset}>Reset</button>
     </div>
   );
 }
