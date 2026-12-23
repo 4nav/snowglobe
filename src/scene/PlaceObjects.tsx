@@ -1,9 +1,14 @@
 import { Clone, useGLTF } from "@react-three/drei";
 import { useStore, type VillageObject } from "../store";
 import { useEffect } from "react";
+import Cabin from "./Cabin";
+
+function Model({ type }: { type: string }) {
+  const { scene } = useGLTF(`/models/${type}.glb`);
+  return <Clone object={scene} />;
+}
 
 function Placed({ id, type, position, rotation, scale }: VillageObject) {
-  const { scene } = useGLTF(`/models/${type}.glb`);
   const selected = useStore((s) => s.selectedId === id);
   const dark = useStore((s) => s.time === "night" || s.time === "sunset");
 
@@ -23,7 +28,9 @@ function Placed({ id, type, position, rotation, scale }: VillageObject) {
           distance={2.5}
         />
       )}
-      <Clone object={scene} rotation-y={rotation} scale={scale} />
+      <group rotation-y={rotation} scale={scale}>
+        {type === "cabin" ? <Cabin /> : <Model type={type} />}
+      </group>{" "}
       {selected && (
         <mesh position-y={0.03} rotation-x={-Math.PI / 2}>
           <ringGeometry args={[0.35, 0.4, 32]} />

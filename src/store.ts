@@ -9,7 +9,7 @@ export type VillageObject = {
   scale: number;
 };
 
-export type Time = "morning" | "afternoon" | "sunset" | "night";
+export type Time = "morning" | "sunset" | "night";
 
 type State = {
   shakes: number;

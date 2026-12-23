@@ -3,25 +3,18 @@ import { useStore } from "../store";
 
 const LOOK = {
   morning: {
-    sky: "#a9c4e0",
+    sky: "#4f6d8f",
     amb: "#dce8ff",
-    ambI: 1.2,
-    sun: "#fff1d6",
+    ambI: 1.0,
+    sun: "#ffe4bd",
     sunI: 1.8,
   },
-  afternoon: {
-    sky: "#7fabd9",
-    amb: "#ffffff",
-    ambI: 1.4,
-    sun: "#ffffff",
-    sunI: 2.2,
-  },
   sunset: {
-    sky: "#7a4a5e",
-    amb: "#c99ab5",
+    sky: "#3d3359",
+    amb: "#d9b3c9",
     ambI: 0.8,
-    sun: "#ff9a55",
-    sunI: 2,
+    sun: "#ffa45c",
+    sunI: 2.2,
   },
   night: {
     sky: "#171c2b",

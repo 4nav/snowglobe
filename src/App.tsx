@@ -10,7 +10,7 @@ export default function App() {
       <Scene />
       <Palette />
       <div className="times">
-        {(["morning", "afternoon", "sunset", "night"] as const).map((t) => (
+        {(["morning", "sunset", "night"] as const).map((t) => (
           <button key={t} onClick={() => setTime(t)}>
             {t}
           </button>

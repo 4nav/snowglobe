@@ -34,7 +34,7 @@ function Piece({
 
 export default function Cabin() {
   return (
-    <group position={[0, -1.5, 0]} scale={0.9}>
+    <group scale={0.9}>
       <Piece name="cabin-door-rotate" turn={0} />
       <Piece name="cabin-window-a" turn={1} />
       <Piece name="cabin-wall" turn={2} />
