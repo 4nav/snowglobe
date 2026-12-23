@@ -87,3 +87,23 @@ button {
   background: none;
   color: inherit;
 }
+
+.hint {
+  position: fixed;
+  bottom: 80px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+
+.hint button {
+  pointer-events: auto;
+  border: 0;
+  border-bottom: 1px solid #c9a45c;
+  padding: 0;
+  background: none;
+  color: inherit;
+}

@@ -2,6 +2,7 @@ import { Clone, useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import { Group } from "three";
+import { useStore } from "../store";
 
 const TABLE = -2.6;
 
@@ -66,8 +67,15 @@ function Gift({ name, x, z }: { name: string; x: number; z: number }) {
 export default function Room() {
   return (
     <>
-      <mesh position-y={TABLE - 0.25}>
-        <cylinderGeometry args={[, 7, 0.5, 64]} />
+      <mesh
+        position-y={TABLE - 0.25}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (e.delta <= 5) useStore.getState().shake();
+        }}
+      >
+        {" "}
+        <cylinderGeometry args={[7, 7, 0.5, 64]} />
         <meshStandardMaterial color="#5a3a28" roughness={0.8} />
       </mesh>
       <Candle />

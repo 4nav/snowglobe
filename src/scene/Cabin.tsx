@@ -40,7 +40,7 @@ export default function Cabin() {
       <Piece name="cabin-wall" turn={2} />
       <Piece name="cabin-window-b" turn={3} />
       <Piece name="cabin-roof-snow" y={H} roof />
-      <Piece name="cabin-roof-snow" y={H} turn={2} roof />{" "}
+      <Piece name="cabin-roof-snow" y={H} turn={2} roof />
       <Piece name="cabin-wall-roof-center" y={H} turn={0} />
       <Piece name="cabin-wall-roof-center" y={H} turn={2} />
     </group>

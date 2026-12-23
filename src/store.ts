@@ -71,7 +71,7 @@ export const useStore = create<State>()(
       moveSelected: (x, y, z) =>
         set((s) => ({
           objects: s.objects.map((o) =>
-            o.id === s.selectedId ? { ...o, position: [x, -1.5, z] } : o,
+            o.id === s.selectedId ? { ...o, position: [x, y, z] } : o,
           ),
           selectedId: null,
         })),
