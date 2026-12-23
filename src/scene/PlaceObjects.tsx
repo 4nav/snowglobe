@@ -4,6 +4,7 @@ import { useStore, type VillageObject } from "../store";
 import { useEffect, useRef } from "react";
 import Cabin from "./Cabin";
 import type { Group } from "three";
+import { place } from "./place";
 
 function Model({ type }: { type: string }) {
   const { scene } = useGLTF(`/models/${type}.glb`);
@@ -36,7 +37,12 @@ function Placed({ id, type, position, rotation, scale }: VillageObject) {
       position={position}
       onClick={(e) => {
         e.stopPropagation();
-        if (e.delta <= 5) useStore.getState().select(selected ? null : id);
+        if (e.delta > 5) return;
+
+        const { selectedId, selectedType, select } = useStore.getState();
+        if (selectedId === id) select(null);
+        else if (selectedId || selectedType) place(e);
+        else select(id);
       }}
     >
       {dark && type === "lantern" && (

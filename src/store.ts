@@ -19,10 +19,10 @@ type State = {
   objects: VillageObject[];
   selectedType: string | null;
   setSelectedType: (t: string | null) => void;
-  addObject: (type: string, x: number, z: number) => void;
+  addObject: (type: string, x: number, y: number, z: number) => void;
   selectedId: string | null;
   select: (id: string | null) => void;
-  moveSelected: (x: number, z: number) => void;
+  moveSelected: (x: number, y: number, z: number) => void;
   deleteSelected: () => void;
   tweakSelected: (turn: number, grow: number) => void;
   reset: () => void;
@@ -68,7 +68,7 @@ export const useStore = create<State>()(
       setSelectedType: (t) => set({ selectedType: t, selectedId: null }),
       selectedId: null,
       select: (id) => set({ selectedId: id, selectedType: null }),
-      moveSelected: (x, z) =>
+      moveSelected: (x, y, z) =>
         set((s) => ({
           objects: s.objects.map((o) =>
             o.id === s.selectedId ? { ...o, position: [x, -1.5, z] } : o,
@@ -92,14 +92,14 @@ export const useStore = create<State>()(
               : o,
           ),
         })),
-      addObject: (type, x, z) =>
+      addObject: (type, x, y, z) =>
         set((s) => ({
           objects: [
             ...s.objects,
             {
               id: crypto.randomUUID(),
               type,
-              position: [x, -1.5, z],
+              position: [x, y, z],
               rotation: 0,
               scale: 0.7,
             },

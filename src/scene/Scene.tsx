@@ -5,6 +5,7 @@ import Snow from "./Snow";
 import PlacedObjects from "./PlaceObjects";
 import Lights from "./Lights";
 import { Suspense } from "react";
+import Room from "./Room";
 
 export default function Scene() {
   return (
@@ -14,6 +15,7 @@ export default function Scene() {
       <Snow />
       <Suspense fallback={null}>
         <PlacedObjects />
+        <Room />
       </Suspense>
       <OrbitControls
         enablePan={false}
