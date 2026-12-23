@@ -6,7 +6,14 @@ body,
 }
 
 body {
-  background: #1b1d3a;
+  background: #171c2b;
+  color: #e9e4d8;
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
 .shake {
@@ -14,10 +21,54 @@ body {
   bottom: 24px;
   left: 50%;
   translate: -50%;
-  padding: 12px 32px;
+  padding: 8px 40px;
+  border: 1px solid #6e5528;
+  border-radius: 2px;
+  background: #c9a45c;
+  color: #2a1d0c;
+  letter-spacing: 0.08em;
+}
+
+.palette {
+  position: fixed;
+  left: 32px;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1.15rem;
+}
+
+.palette button {
+  padding: 0 0 2px;
   border: 0;
-  border-radius: 999px;
-  background: #ffd58a;
-  font-size: 1rem;
-  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: #9a9fae;
+}
+
+.palette button:hover {
+  color: #e9e4d8;
+}
+
+.palette button.on {
+  color: #e9e4d8;
+  border-color: #c9a45c;
+}
+
+.times {
+  position: fixed;
+  right: 32px;
+  top: 32px;
+  display: flex;
+  gap: 16px;
+}
+
+.times button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: white;
+  text-shadow: 0 1px 3px #000;
 }

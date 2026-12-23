@@ -1,3 +1,5 @@
+import { useStore } from "../store";
+
 const R = 3;
 const FLOOR = -1.5;
 const FLOOR_R = Math.sqrt(R * R - FLOOR * FLOOR);
@@ -5,7 +7,17 @@ const FLOOR_R = Math.sqrt(R * R - FLOOR * FLOOR);
 export default function Globe() {
   return (
     <group>
-      <mesh position-y={FLOOR + 0.01} rotation-x={-Math.PI / 2}>
+      <mesh
+        position-y={FLOOR + 0.01}
+        rotation-x={-Math.PI / 2}
+        onClick={(e) => {
+          if (e.delta > 5) return;
+          const { selectedId, selectedType, moveSelected, addObject } =
+            useStore.getState();
+          if (selectedId) moveSelected(e.point.x, e.point.z);
+          else if (selectedType) addObject(selectedType, e.point.x, e.point.z);
+        }}
+      >
         <circleGeometry args={[FLOOR_R, 64]} />
         <meshStandardMaterial color="#eef2ff" />
       </mesh>
