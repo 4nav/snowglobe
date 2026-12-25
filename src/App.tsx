@@ -28,11 +28,12 @@ export default function App() {
   const setWeather = useStore((s) => s.setWeather);
   const wind = useStore((s) => s.wind);
   const setWind = useStore((s) => s.setWind);
+  const walking = useStore((s) => s.walking);
   return (
     <>
       <Scene />
       <h1>Snowglobe</h1>
-      <Palette />
+      {!walking && <Palette />}
       <Hint />
       <div className="plank">
         <div>

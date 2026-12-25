@@ -50,6 +50,7 @@ export default function Snow() {
   const vel = useMemo(() => new Float32Array(3 * CNT), []);
   const weather = useStore((s) => s.weather);
   const wind = useStore((s) => s.wind);
+  const inside = useStore((s) => s.walking);
 
   useEffect(() => {
     if (!shakes) return;
@@ -126,7 +127,7 @@ export default function Snow() {
       <pointsMaterial
         map={flake}
         color="white"
-        size={weather === "blizzard" ? 0.13 : 0.09}
+        size={(weather === "blizzard" ? 0.13 : 0.09) * (inside ? 0.35 : 1)}
         transparent
         opacity={0.9}
         depthWrite={false}

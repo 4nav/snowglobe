@@ -8,11 +8,18 @@ export default function Hint() {
     setSelectedType,
     tweakSelected,
     deleteSelected,
+    walking,
+    setWalking,
   } = useStore();
 
   return (
     <div className="hint">
-      {selectedId ? (
+      {walking ? (
+        <>
+          <span>WASD to walk, drag to look, Space to jump</span>
+          <button onClick={() => setWalking(false)}>Grow back (G)</button>
+        </>
+      ) : selectedId ? (
         <>
           <span>Click an object to move it around</span>
           <button onClick={() => tweakSelected(Math.PI / 8, 0)}>
@@ -29,10 +36,13 @@ export default function Hint() {
           <button onClick={() => setSelectedType(null)}>Done</button>
         </>
       ) : (
-        <span>
-          Drag to look around. Click an object to edit it, or pick one on the
-          left to place.
-        </span>
+        <>
+          <span>
+            Drag to look around. Click an object to edit it, or pick one on the
+            left to place
+          </span>
+          <button onClick={() => setWalking(true)}>Go in(G)</button>
+        </>
       )}
     </div>
   );

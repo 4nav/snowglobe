@@ -39,7 +39,9 @@ function Placed({ id, type, position, rotation, scale }: VillageObject) {
         e.stopPropagation();
         if (e.delta > 5) return;
 
-        const { selectedId, selectedType, select } = useStore.getState();
+        const { walking, selectedId, selectedType, select } =
+          useStore.getState();
+        if (walking) return;
         if (selectedId === id) select(null);
         else if (selectedId || selectedType) place(e);
         else select(id);

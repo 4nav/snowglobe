@@ -2,8 +2,10 @@ import type { ThreeEvent } from "@react-three/fiber";
 import { useStore } from "../store";
 
 export function place(e: ThreeEvent<MouseEvent>) {
-  const { selectedId, selectedType, moveSelected, addObject } =
+  const { walking, selectedId, selectedType, moveSelected, addObject } =
     useStore.getState();
+
+  if (walking) return;
 
   const up =
     e.face?.normal.clone().transformDirection(e.object.matrixWorld).y ?? 0;
