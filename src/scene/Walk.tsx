@@ -37,24 +37,9 @@ export default function Walk() {
       camera.rotation.y += e.movementX * 0.004;
       camera.rotation.x = Math.max(
         -1.2,
-        Math.min(0.8, camera.rotation.x + e.movementY * 0.004),
+        Math.min(0.8, camera.rotation.x - e.movementY * 0.004),
       );
     };
-
-    useEffect(() => {
-      const cam = camera as PerspectiveCamera;
-
-      if (inside) cam.position.set(0, EYE, 2.1);
-      else cam.position.set(0, 2, 11);
-
-      cam.rotation.set(inside ? 0 : -0.18, 0, 0);
-      cam.fov = inside ? 70 : 45;
-      cam.near = inside ? 0.02 : 0.1;
-      cam.updateProjectionMatrix();
-
-      vy.current = 0;
-      scroll.current = 0;
-    }, [inside, camera]);
 
     const wheel = (e: WheelEvent) => (scroll.current -= e.deltaY * 0.01);
 
@@ -109,6 +94,21 @@ export default function Walk() {
       p.y = Math.max(EYE, p.y + vy.current * dt);
     }
   });
+
+  useEffect(() => {
+    const cam = camera as PerspectiveCamera;
+
+    if (inside) cam.position.set(0, EYE, 2.1);
+    else cam.position.set(0, 2, 11);
+
+    cam.rotation.set(inside ? 0 : -0.18, 0, 0);
+    cam.fov = inside ? 70 : 45;
+    cam.near = inside ? 0.02 : 0.1;
+    cam.updateProjectionMatrix();
+
+    vy.current = 0;
+    scroll.current = 0;
+  }, [inside, camera]);
 
   return null;
 }
