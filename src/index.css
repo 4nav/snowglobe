@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Patrick+Hand&display=swap");
+
 html,
 body,
 #root {
@@ -7,90 +9,108 @@ body,
 
 body {
   background: #171c2b;
-  color: #e9e4d8;
-  font-family: "Trebuchet MS", sans-serif;
+  color: #f4ead5;
+  font:
+    1.15rem "Patrick Hand",
+    cursive;
 }
 
 button {
   font: inherit;
   cursor: pointer;
-}
-
-.shake {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  translate: -50%;
-  padding: 8px 40px;
-  border: 1px solid #6e5528;
-  border-radius: 2px;
-  background: #c9a45c;
-  color: #2a1d0c;
-  letter-spacing: 0.08em;
-}
-
-.palette {
-  position: fixed;
-  left: 32px;
-  top: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 1.15rem;
-}
-
-.palette button {
-  padding: 0 0 2px;
   border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: #9a9fae;
-}
-
-.palette button:hover {
-  color: #e9e4d8;
-}
-
-.palette button.on {
-  color: #e9e4d8;
-  border-color: #c9a45c;
-}
-
-.times {
-  position: fixed;
-  right: 32px;
-  top: 32px;
-  display: flex;
-  gap: 16px;
-}
-
-.times button {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: white;
-  text-shadow: 0 1px 3px #000;
-}
-
-.weather {
-  position: fixed;
-  right: 32px;
-  top: 64px;
-  display: flex;
-  gap: 16px;
-}
-
-.weather button {
-  border: 0;
-  padding: 0;
   background: none;
   color: inherit;
 }
 
+h1 {
+  position: fixed;
+  top: 12px;
+  left: 28px;
+  margin: 0;
+  font:
+    700 2.6rem "Mountains of Christmas",
+    cursive;
+  text-shadow: 0 2px 6px #000;
+}
+
+.palette {
+  position: fixed;
+  left: 0;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.palette button {
+  padding: 6px 22px 6px 28px;
+  background: #efe2c4;
+  color: #4a2c1a;
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%);
+  transition: padding 0.15s;
+}
+
+.palette button:hover,
+.palette button.on {
+  padding-left: 44px;
+}
+
+.palette button.on {
+  background: #9d2f2a;
+  color: #fff5e1;
+}
+
+.plank {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  text-shadow: 0 1px 4px #000;
+}
+
+.plank div {
+  display: flex;
+  gap: 18px;
+}
+.plank button {
+  padding: 0;
+  text-transform: capitalize;
+  opacity: 0.65;
+}
+.plank button:hover,
+.plank button.on {
+  opacity: 1;
+}
+
+.plank button.on {
+  text-decoration: underline wavy #ffcf7a;
+  text-underline-offset: 6px;
+}
+
+.plank input {
+  vertical-align: middle;
+  margin-left: 8px;
+  width: 110px;
+  accent-color: #ffcf7a;
+}
+
+.plank .shake {
+  opacity: 1;
+  margin-top: 8px;
+  color: #ffcf7a;
+  rotate: -4deg;
+  font:
+    700 2.2rem "Mountains of Christmas",
+    cursive;
+}
+
 .hint {
   position: fixed;
-  bottom: 80px;
+  bottom: 20px;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -98,12 +118,8 @@ button {
   text-shadow: 0 1px 3px #000;
   pointer-events: none;
 }
-
 .hint button {
   pointer-events: auto;
-  border: 0;
-  border-bottom: 1px solid #c9a45c;
+  border-bottom: 1px solid #ffcf7a;
   padding: 0;
-  background: none;
-  color: inherit;
 }

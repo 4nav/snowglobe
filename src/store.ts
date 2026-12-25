@@ -32,6 +32,8 @@ type State = {
   setWeather: (w: Weather) => void;
   wind: number;
   setWind: (n: number) => void;
+  walking: boolean;
+  setWalking: (w: boolean) => void;
 };
 
 const item = (
@@ -63,10 +65,14 @@ export const useStore = create<State>()(
     (set) => ({
       shakes: 0,
       shake: () => set((s) => ({ shakes: s.shakes + 1 })),
+
       objects: STARTER,
+
       selectedType: null,
       setSelectedType: (t) => set({ selectedType: t, selectedId: null }),
+
       selectedId: null,
+
       select: (id) => set({ selectedId: id, selectedType: null }),
       moveSelected: (x, y, z) =>
         set((s) => ({
@@ -92,6 +98,7 @@ export const useStore = create<State>()(
               : o,
           ),
         })),
+
       addObject: (type, x, y, z) =>
         set((s) => ({
           objects: [
@@ -105,13 +112,21 @@ export const useStore = create<State>()(
             },
           ],
         })),
+
       reset: () => set({ objects: STARTER, selectedId: null }),
+
       time: "night",
       setTime: (t) => set({ time: t }),
+
       weather: "snow",
       setWeather: (w) => set({ weather: w }),
+
       wind: 0,
       setWind: (n) => set({ wind: n }),
+
+      walking: false,
+      setWalking: (w) =>
+        set({ walking: w, selectedId: null, selectedType: null }),
     }),
     { name: "snowglobe", partialize: (s) => ({ objects: s.objects }) },
   ),

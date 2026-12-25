@@ -22,30 +22,43 @@ function ss() {
 
 export default function App() {
   const shake = useStore((s) => s.shake);
+  const time = useStore((s) => s.time);
   const setTime = useStore((s) => s.setTime);
+  const weather = useStore((s) => s.weather);
   const setWeather = useStore((s) => s.setWeather);
   const wind = useStore((s) => s.wind);
   const setWind = useStore((s) => s.setWind);
   return (
     <>
       <Scene />
+      <h1>Snowglobe</h1>
       <Palette />
       <Hint />
-      <div className="times">
-        {(["morning", "sunset", "night"] as const).map((t) => (
-          <button key={t} onClick={() => setTime(t)}>
-            {t}
-          </button>
-        ))}
-      </div>
-      <div className="weather">
-        {(["clear", "snow", "blizzard"] as const).map((w) => (
-          <button key={w} onClick={() => setWeather(w)}>
-            {w}
-          </button>
-        ))}
+      <div className="plank">
+        <div>
+          {(["morning", "sunset", "night"] as const).map((t) => (
+            <button
+              key={t}
+              className={time === t ? "on" : ""}
+              onClick={() => setTime(t)}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <div>
+          {(["clear", "snow", "blizzard"] as const).map((w) => (
+            <button
+              key={w}
+              className={weather === w ? "on" : ""}
+              onClick={() => setWeather(w)}
+            >
+              {w}
+            </button>
+          ))}
+        </div>
         <label>
-          wind{" "}
+          wind
           <input
             type="range"
             min={-1.5}
@@ -55,11 +68,11 @@ export default function App() {
             onChange={(e) => setWind(Number(e.target.value))}
           />
         </label>
-        <button onClick={ss}>save photo</button>
+        <button onClick={ss}>Save photo</button>
+        <button className="shake" onClick={shake}>
+          Shake!
+        </button>
       </div>
-      <button className="shake" onClick={shake}>
-        Shake
-      </button>
     </>
   );
 }
