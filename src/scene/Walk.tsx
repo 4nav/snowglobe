@@ -5,12 +5,70 @@ import { useStore } from "../store";
 
 const EYE = -1.2;
 
+const RADIUS: Record<string, number> = {
+  "tree-snow-a": 0.5,
+  "tree-snow-b": 0.5,
+  "tree-decorated-snow": 0.5,
+  "snowman-hat": 0.4,
+  bench: 0.45,
+  lantern: 0.25,
+};
+const BODY = 0.1;
+
+function collide(p: { x: number; z: number }, storm: boolean) {
+  for (const o of useStore.getState().objects) {
+    const dx = p.x - o.position[0];
+    const dz = p.z - o.position[2];
+
+    if (o.type === "cabin") {
+      const half = 0.65 * o.scale + BODY * 2.5;
+      const cos = Math.cos(o.rotation);
+      const sin = Math.sin(o.rotation);
+
+      let x = dx * cos - dz * sin;
+      let z = dx * sin + dz * cos;
+      if (Math.abs(x) >= half || Math.abs(z) >= half) continue;
+
+      if (Math.abs(x) > Math.abs(z)) x = Math.sign(x) * half;
+      else z = (Math.sign(z) || 1) * half;
+      p.x = o.position[0] + x * cos + z * sin;
+      p.z = o.position[2] - x * sin + z * cos;
+      continue;
+    }
+
+    if (storm) continue;
+    const r = (RADIUS[o.type] ?? 0.35) * o.scale + BODY;
+    const d = Math.hypot(dx, dz);
+    if (d > 0 && d < r) {
+      p.x = o.position[0] + (dx / d) * r;
+      p.z = o.position[2] + (dx / d) * r;
+    }
+  }
+}
+
 export default function Walk() {
   const { camera, gl } = useThree();
   const keys = useRef(new Set<string>());
   const scroll = useRef(0);
   const vy = useRef(0);
   const inside = useStore((s) => s.walking);
+  const lift = useRef(0);
+
+  useEffect(() => {
+    const cam = camera as PerspectiveCamera;
+
+    if (inside) cam.position.set(0, EYE, 2.1);
+    else cam.position.set(0, 2, 11);
+
+    cam.rotation.set(inside ? 0 : -0.18, 0, 0);
+    cam.fov = inside ? 70 : 45;
+    cam.near = inside ? 0.02 : 0.1;
+    cam.updateProjectionMatrix();
+
+    vy.current = 0;
+    lift.current = 0;
+    scroll.current = 0;
+  }, [inside, camera]);
 
   useEffect(() => {
     camera.rotation.order = "YXZ";
@@ -60,7 +118,7 @@ export default function Walk() {
     };
   }, [camera, gl]);
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     const k = keys.current;
     const walking = useStore.getState().walking;
     const speed = walking ? 0.9 : 6;
@@ -79,6 +137,18 @@ export default function Walk() {
     p.x += Math.sin(yaw) * fw + Math.cos(yaw) * side;
     p.z += Math.cos(yaw) * fw - Math.sin(yaw) * side;
 
+    const storm = walking && useStore.getState().weather === "blizzard";
+    lift.current += ((storm ? 1 : 0) - lift.current) * Math.min(1, dt * 0.5);
+
+    if (storm) {
+      const a = 1.8 * lift.current * dt;
+      const { x, z } = p;
+      p.x = x * Math.cos(a) - z * Math.sin(a);
+      p.z = x * Math.sin(a) + z * Math.cos(a);
+    }
+
+    if (walking && p.y < EYE + 0.5) collide(p, storm);
+
     const d = Math.hypot(p.x, p.z);
     const c = walking ? Math.min(2.4, d) : Math.min(14, Math.max(5, d));
 
@@ -87,28 +157,21 @@ export default function Walk() {
       p.z *= c / d;
     }
 
-    if (walking) {
+    const t = clock.elapsedTime;
+    camera.rotation.z = storm ? Math.sin(3 * t) * 0.08 * lift.current : 0;
+
+    if (storm) {
+      const target = EYE + (0.9 + Math.sin(t * 2) * 0.15) * lift.current ** 2;
+      p.y += (target - p.y) * Math.min(1, dt * 3);
+      vy.current = 0;
+    } else if (walking) {
       if (k.has("Space") && p.y <= EYE) vy.current = 1.6;
 
       vy.current -= 5 * dt;
       p.y = Math.max(EYE, p.y + vy.current * dt);
+
+      if (p.y === EYE) vy.current = 0;
     }
   });
-
-  useEffect(() => {
-    const cam = camera as PerspectiveCamera;
-
-    if (inside) cam.position.set(0, EYE, 2.1);
-    else cam.position.set(0, 2, 11);
-
-    cam.rotation.set(inside ? 0 : -0.18, 0, 0);
-    cam.fov = inside ? 70 : 45;
-    cam.near = inside ? 0.02 : 0.1;
-    cam.updateProjectionMatrix();
-
-    vy.current = 0;
-    scroll.current = 0;
-  }, [inside, camera]);
-
   return null;
 }
