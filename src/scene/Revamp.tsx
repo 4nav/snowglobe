@@ -4,6 +4,7 @@ import { BackSide, PointLight } from "three";
 import { useStore } from "../store";
 import { Clone, useGLTF } from "@react-three/drei";
 import Fire from "./Fire";
+import Decor from "./Decor";
 
 const OUTSIDE = {
   morning: "#a9c4e0",
@@ -105,6 +106,7 @@ export default function Cozy() {
       </mesh>
       <Fireplace />
       <Window />
+      <Decor />
       {Array.from({ length: 36 }, (_, i) => {
         const a = (i / 36) * Math.PI * 2;
         return (

@@ -50,7 +50,7 @@ export default function Walk() {
 
     const fw =
       (Number(k.has("KeyS")) - Number(k.has("KeyW"))) * 6 * dt +
-      scroll.current * 0.15;
+      -scroll.current * 0.15;
     const side = (Number(k.has("KeyD")) - Number(k.has("KeyA"))) * 6 * dt;
     scroll.current *= 0.85;
 

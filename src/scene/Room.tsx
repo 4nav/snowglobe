@@ -74,7 +74,6 @@ export default function Room() {
           if (e.delta <= 5) useStore.getState().shake();
         }}
       >
-        {" "}
         <cylinderGeometry args={[7, 7, 0.5, 64]} />
         <meshStandardMaterial color="#5a3a28" roughness={0.8} />
       </mesh>
