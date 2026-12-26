@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import Room from "./Room";
 import Cozy from "./Revamp";
 import Walk from "./Walk";
+import Train from "./Train";
 
 export default function Scene() {
   return (
@@ -21,6 +22,7 @@ export default function Scene() {
         <PlacedObjects />
         <Room />
         <Cozy />
+        <Train />
       </Suspense>
       <Walk />
     </Canvas>
