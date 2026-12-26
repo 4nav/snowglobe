@@ -8,6 +8,7 @@ import Room from "./Room";
 import Cozy from "./Revamp";
 import Walk from "./Walk";
 import Train from "./Train";
+import Smoke from "./Smoke";
 
 export default function Scene() {
   return (
@@ -22,6 +23,7 @@ export default function Scene() {
         <PlacedObjects />
         <Room />
         <Cozy />
+        <Smoke />
         <Train />
       </Suspense>
       <Walk />

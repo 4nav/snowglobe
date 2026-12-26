@@ -2,6 +2,7 @@ import { Clone, useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { Group } from "three";
+import { TrainSmoke } from "./Smoke";
 
 const R = 2.3;
 const FLOOR = -1.49;
@@ -17,7 +18,17 @@ const CARS: [string, number][] = [
 
 function Car({ name }: { name: string }) {
   const { scene } = useGLTF(`/models/${name}.glb`);
-  return <Clone object={scene} scale={SCALE} />;
+  return (
+    <group scale={SCALE}>
+      <Clone object={scene} />
+
+      {name === "train-locomotive" && (
+        <group position={[0.15, 0.35, 0]}>
+          <TrainSmoke />
+        </group>
+      )}
+    </group>
+  );
 }
 
 export default function Train() {

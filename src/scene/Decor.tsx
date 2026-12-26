@@ -46,8 +46,8 @@ export default function Decor() {
 
       {[-9, 9].map((x) => (
         <group key={x} position={[x, 6, -2]}>
-          <B at={[0, 2.5, 0]} size={[0.06, 3, 0.06]} color="#222" />
-          <M name="lantern-hanging" at={[0, 0, 0]} />
+          <B at={[0, 2.2, 0]} size={[0.06, 3.6, 0.06]} color="#222" />
+          <M name="lantern-hanging" at={[0, 0, -0.8]} />{" "}
           <pointLight color="#ffb866" intensity={60} distance={20} />
         </group>
       ))}
@@ -112,7 +112,7 @@ export default function Decor() {
         <B at={[0, 4.8, 0.2]} size={[5.6, 9.4, 0.3]} color="#2f5743" />
         <B at={[2, 4.5, 0.5]} size={[0.4, 0.4, 0.3]} color="#c9a45c" />
         <M name="wreath-decorated" at={[0, 5.5, 0.5]} scale={6} />
-        <M name="sled-long" at={[-5, 0, 1]} />
+        <M name="sled-long" at={[-4, 0, 3]} />
       </group>
 
       <group position={[-8.5, FLOOR, 15.5]} rotation-y={2.64}>
