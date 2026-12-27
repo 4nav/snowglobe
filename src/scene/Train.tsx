@@ -1,13 +1,15 @@
 import { Clone, useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
-import { Group } from "three";
+import { Group, Vector3 } from "three";
 import { TrainSmoke } from "./Smoke";
 
 const R = 2.3;
 const FLOOR = -1.49;
 const SPEED = 0.7;
 const SCALE = 0.8;
+
+export const seat = new Vector3();
 
 const CARS: [string, number][] = [
   ["train-locomotive", 0],
@@ -43,6 +45,7 @@ export default function Train() {
 
       car.position.set(Math.sin(a) * R, FLOOR, Math.cos(a) * R);
       car.rotation.y = a;
+      if (i === 1) seat.copy(car.position);
     });
   });
 

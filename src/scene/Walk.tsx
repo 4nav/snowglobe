@@ -2,6 +2,8 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import type { PerspectiveCamera } from "three";
 import { useStore } from "../store";
+import { isTrapped, useGame } from "../game";
+import { seat } from "./Train";
 
 const EYE = -1.2;
 
@@ -68,6 +70,7 @@ export default function Walk() {
     vy.current = 0;
     lift.current = 0;
     scroll.current = 0;
+    useGame.setState({ riding: false });
   }, [inside, camera]);
 
   useEffect(() => {
@@ -83,7 +86,15 @@ export default function Walk() {
         (document.activeElement as HTMLElement | null)?.blur();
       }
 
-      if (e.code === "KeyG" && !e.repeat) setWalking(!walking);
+      if (e.code === "KeyG" && !e.repeat && !(walking && isTrapped()))
+        setWalking(!walking);
+
+      if (e.code === "KeyE" && !e.repeat && walking) {
+        const { riding } = useGame.getState();
+        const near = camera.position.distanceTo(seat) < 0.8;
+
+        useGame.setState({ riding: !riding && near });
+      }
 
       keys.current.add(e.code);
     };
@@ -123,6 +134,10 @@ export default function Walk() {
     const walking = useStore.getState().walking;
     const speed = walking ? 0.9 : 6;
     const dt = Math.min(delta, 0.1);
+    if (walking && useGame.getState().riding) {
+      camera.position.set(seat.x, EYE + 0.4, seat.z);
+      return;
+    }
 
     const fw =
       (Number(k.has("KeyS")) - Number(k.has("KeyW"))) * speed * dt +
