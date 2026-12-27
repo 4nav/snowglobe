@@ -15,7 +15,7 @@ export default function Hint() {
     setWalking,
   } = useStore();
 
-  const { on, got, riding, escaping, won, start, quit } = useGame();
+  const { on, got, riding, escaping, breaking, won, start, quit } = useGame();
   const trapped = on && got.length < STARS;
   const seconds = useGame((s) => s.seconds);
   const [copied, setCopied] = useState(false);
@@ -43,7 +43,7 @@ export default function Hint() {
                   : "All 5 stars. The glass is cracking..."}
           </span>
 
-          {!trapped && !escaping && (
+          {!trapped && !escaping && !breaking && (
             <button onClick={() => useGame.setState({ escaping: true })}>
               Escape!
             </button>

@@ -7,6 +7,7 @@ type Game = {
   on: boolean;
   riding: boolean;
   escaping: boolean;
+  breaking: boolean;
   won: boolean;
   got: number[];
   shakesAtStart: number;
@@ -29,6 +30,7 @@ export const useGame = create<Game>()((set) => ({
       on: true,
       riding: false,
       escaping: false,
+      breaking: false,
       won: false,
       got: [],
       shakesAtStart: useStore.getState().shakes,
@@ -38,11 +40,13 @@ export const useGame = create<Game>()((set) => ({
     useStore.getState().setWalking(true);
   },
 
-  quit: () => set({ on: false, escaping: false, won: false }),
+  quit: () => set({ on: false, escaping: false, breaking: false, won: false }),
 
   startedAt: 0,
 
   seconds: 0,
+
+  breaking: false,
 }));
 
 export const isTrapped = () => {

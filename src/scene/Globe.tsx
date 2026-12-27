@@ -1,11 +1,13 @@
 import { place } from "./place";
 import { useStore } from "../store";
+import { useGame } from "../game";
 
 const R = 3;
 const FLOOR = -1.5;
 const FLOOR_R = Math.sqrt(R * R - FLOOR * FLOOR);
 
 export default function Globe() {
+  const broken = useGame((s) => s.breaking || s.escaping);
   return (
     <group>
       <mesh
@@ -31,7 +33,7 @@ export default function Globe() {
         <meshStandardMaterial color="#6b3f24" roughness={0.7} />
       </mesh>
 
-      <mesh>
+      <mesh visible={!broken}>
         <sphereGeometry
           args={[R, 64, 48, 0, Math.PI * 2, 0, Math.acos(FLOOR / R)]}
         />
