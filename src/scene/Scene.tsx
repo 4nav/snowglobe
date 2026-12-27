@@ -10,6 +10,7 @@ import Walk from "./Walk";
 import Train from "./Train";
 import Smoke from "./Smoke";
 import Fall from "./Fall";
+import Stars from "./Stars";
 
 export default function Scene() {
   return (
@@ -24,6 +25,7 @@ export default function Scene() {
         <PlacedObjects />
         <Room />
         <Cozy />
+        <Stars />
         <Fall />
         <Smoke />
         <Train />

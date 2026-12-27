@@ -23,31 +23,26 @@ function collide(p: { x: number; z: number }, storm: boolean) {
     const dz = p.z - o.position[2];
 
     if (o.type === "cabin") {
-      const half = 0.65 * o.scale + BODY * 2.5;
+      const half = 0.65 * o.scale;
       const cos = Math.cos(o.rotation);
       const sin = Math.sin(o.rotation);
 
-      let x = dx * cos - dz * sin;
-      let z = dx * sin + dz * cos;
-      if (Math.abs(x) >= half || Math.abs(z) >= half) continue;
+      const x = dx * cos - dz * sin;
+      const z = dx * sin + dz * cos;
 
-      if (Math.abs(x) > Math.abs(z)) x = Math.sign(x) * half;
-      else z = (Math.sign(z) || 1) * half;
-      p.x = o.position[0] + x * cos + z * sin;
-      p.z = o.position[2] - x * sin + z * cos;
+      const nx = Math.max(-half, Math.min(half, x));
+      const nz = Math.max(-half, Math.min(half, z));
+
+      if (Math.hypot(x - nx, z - nz) < BODY) return true;
       continue;
     }
-
     if (storm) continue;
     const r = (RADIUS[o.type] ?? 0.35) * o.scale + BODY;
-    const d = Math.hypot(dx, dz);
-    if (d > 0 && d < r) {
-      p.x = o.position[0] + (dx / d) * r;
-      p.z = o.position[2] + (dx / d) * r;
-    }
-  }
-}
 
+    if (Math.hypot(dx, dz) < r) return true;
+  }
+  return false;
+}
 export default function Walk() {
   const { camera, gl } = useThree();
   const keys = useRef(new Set<string>());
@@ -148,6 +143,8 @@ export default function Walk() {
 
     const yaw = camera.rotation.y;
     const p = camera.position;
+    const oldX = p.x;
+    const oldZ = p.z;
 
     p.x += Math.sin(yaw) * fw + Math.cos(yaw) * side;
     p.z += Math.cos(yaw) * fw - Math.sin(yaw) * side;
@@ -162,7 +159,20 @@ export default function Walk() {
       p.z = x * Math.sin(a) + z * Math.cos(a);
     }
 
-    if (walking && p.y < EYE + 0.5) collide(p, storm);
+    if (walking && p.y < EYE + 0.5) {
+      const targetX = p.x;
+      const targetZ = p.z;
+
+      p.x = oldX;
+      p.z = oldZ;
+
+      if (!collide({ x: targetX, z: p.z }, storm)) {
+        p.x = targetX;
+      }
+      if (!collide({ x: p.x, z: targetZ }, storm)) {
+        p.z = targetZ;
+      }
+    }
 
     const d = Math.hypot(p.x, p.z);
     const c = walking ? Math.min(2.4, d) : Math.min(14, Math.max(5, d));
