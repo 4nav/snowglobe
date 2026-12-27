@@ -37,7 +37,12 @@ export default function Finale() {
     });
 
     if (escaping && Math.hypot(p.x - GOAL.x, p.z - GOAL.z) < 1.3) {
-      useGame.setState({ won: true });
+      if (!useGame.getState().won) {
+        useGame.setState((s) => ({
+          won: true,
+          seconds: Math.round((Date.now() - s.startedAt) / 1000),
+        }));
+      }
     }
   });
 

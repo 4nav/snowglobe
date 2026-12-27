@@ -1,5 +1,5 @@
 import Scene from "./scene/Scene";
-import { useStore } from "./store";
+import { useStore, shared } from "./store";
 import Palette from "./Palette";
 import Hint from "./Hint";
 
@@ -33,7 +33,7 @@ export default function App() {
     <>
       <Scene />
       <h1>Snowglobe</h1>
-      {!walking && <Palette />}
+      {!walking && !shared && <Palette />}
       <Hint />
       <div className="plank">
         <div>

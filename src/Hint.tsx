@@ -1,5 +1,7 @@
-import { useStore } from "./store";
+import { useStore, shared } from "./store";
 import { STARS, useGame } from "./game";
+import { toLink } from "./scene/share";
+import { useState } from "react";
 
 export default function Hint() {
   const {
@@ -15,6 +17,17 @@ export default function Hint() {
 
   const { on, got, riding, escaping, won, start, quit } = useGame();
   const trapped = on && got.length < STARS;
+  const seconds = useGame((s) => s.seconds);
+  const [copied, setCopied] = useState(false);
+
+  const share = () => {
+    const link = toLink(useStore.getState().objects);
+
+    navigator.clipboard.writeText(link).then(
+      () => setCopied(true),
+      () => window.prompt("Copy this link", link),
+    );
+  };
 
   return (
     <div className="hint">
@@ -22,7 +35,7 @@ export default function Hint() {
         <>
           <span>
             {won
-              ? "Home. You made it"
+              ? `You escaped in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
               : escaping
                 ? "Get to the fireplace. Don't get flattened."
                 : trapped
@@ -42,6 +55,14 @@ export default function Hint() {
             }}
           >
             {trapped ? "Give up" : "Grow back"}
+          </button>
+        </>
+      ) : shared && !walking ? (
+        <>
+          <span>A friend trapped you in their village</span>
+          <button onClick={start}>Start</button>
+          <button onClick={() => location.assign(location.pathname)}>
+            Build your own
           </button>
         </>
       ) : walking ? (
@@ -72,6 +93,9 @@ export default function Hint() {
             left to place
           </span>
           <button onClick={start}>Get trapped</button>
+          <button onClick={share}>
+            {copied ? "Link copied!" : "Trap a friend"}
+          </button>
           <button onClick={() => setWalking(true)}>Go in(G)</button>
         </>
       )}

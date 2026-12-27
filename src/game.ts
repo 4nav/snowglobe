@@ -12,6 +12,8 @@ type Game = {
   shakesAtStart: number;
   start: () => void;
   quit: () => void;
+  startedAt: number;
+  seconds: number;
 };
 
 export const useGame = create<Game>()((set) => ({
@@ -29,11 +31,16 @@ export const useGame = create<Game>()((set) => ({
       won: false,
       got: [],
       shakesAtStart: useStore.getState().shakes,
+      startedAt: Date.now(),
     });
     useStore.getState().setWalking(true);
   },
 
   quit: () => set({ on: false, escaping: false, won: false }),
+
+  startedAt: 0,
+
+  seconds: 0,
 }));
 
 export const isTrapped = () => {

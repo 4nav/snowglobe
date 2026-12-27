@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { fromLink } from "./scene/share";
 
 export type VillageObject = {
   id: string;
@@ -60,20 +61,29 @@ const STARTER = [
   item("present-a-cube", 0.9, 1.2, 0.5),
 ];
 
+export const shared = fromLink();
+
+const nowhere = {
+  getItem: () => null,
+  setItem: () => null,
+  removeItem: () => null,
+};
+
 export const useStore = create<State>()(
   persist(
     (set) => ({
       shakes: 0,
       shake: () => set((s) => ({ shakes: s.shakes + 1 })),
 
-      objects: STARTER,
+      objects: shared ?? STARTER,
 
       selectedType: null,
       setSelectedType: (t) => set({ selectedType: t, selectedId: null }),
 
       selectedId: null,
 
-      select: (id) => set({ selectedId: id, selectedType: null }),
+      select: (id) =>
+        set({ selectedId: shared ? null : id, selectedType: null }),
       moveSelected: (x, y, z) =>
         set((s) => ({
           objects: s.objects.map((o) =>
@@ -128,6 +138,10 @@ export const useStore = create<State>()(
       setWalking: (w) =>
         set({ walking: w, selectedId: null, selectedType: null }),
     }),
-    { name: "snowglobe", partialize: (s) => ({ objects: s.objects }) },
+    {
+      name: "snowglobe",
+      partialize: (s) => ({ objects: s.objects }),
+      storage: createJSONStorage(() => (shared ? nowhere : localStorage)),
+    },
   ),
 );

@@ -12,6 +12,7 @@ import Smoke from "./Smoke";
 import Fall from "./Fall";
 import Stars from "./Stars";
 import Finale from "./Finale";
+import Yeti from "./Yeti";
 
 export default function Scene() {
   return (
@@ -28,6 +29,7 @@ export default function Scene() {
         <Cozy />
         <Stars />
         <Finale />
+        <Yeti />
         <Fall />
         <Smoke />
         <Train />
