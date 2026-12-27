@@ -27,11 +27,13 @@ export const useGame = create<Game>()((set) => ({
   start: () => {
     set({
       on: true,
+      riding: false,
       escaping: false,
       won: false,
       got: [],
       shakesAtStart: useStore.getState().shakes,
       startedAt: Date.now(),
+      seconds: 0,
     });
     useStore.getState().setWalking(true);
   },

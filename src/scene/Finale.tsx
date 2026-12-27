@@ -24,7 +24,7 @@ export default function Finale() {
       ball.position.set(
         ROOM_START[0] + (GOAL.x - ROOM_START[0]) * f + 0.86 * s,
         -6.1,
-        ROOM_START[2] + (GOAL.z - 0.51 * s),
+        ROOM_START[2] + (GOAL.z - ROOM_START[2]) * f - 0.51 * s,
       );
 
       ball.rotation.z = -s / 0.4;
