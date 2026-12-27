@@ -13,7 +13,7 @@ export default function Hint() {
     setWalking,
   } = useStore();
 
-  const { on, got, riding, start, quit } = useGame();
+  const { on, got, riding, escaping, won, start, quit } = useGame();
   const trapped = on && got.length < STARS;
 
   return (
@@ -21,10 +21,20 @@ export default function Hint() {
       {walking && on ? (
         <>
           <span>
-            {trapped
-              ? `Trapped! Stars ${got.length}/${STARS}. ${riding ? "E to hop off" : "E near the train to ride"}`
-              : "All 5 stars. You're free!"}
+            {won
+              ? "Home. You made it"
+              : escaping
+                ? "Get to the fireplace. Don't get flattened."
+                : trapped
+                  ? `Stars ${got.length}/${STARS}. ${riding ? "E to hop off" : "E near the train to ride it."}`
+                  : "All 5 stars. The glass is cracking..."}
           </span>
+
+          {!trapped && !escaping && (
+            <button onClick={() => useGame.setState({ escaping: true })}>
+              Escape!
+            </button>
+          )}
           <button
             onClick={() => {
               quit();

@@ -11,6 +11,7 @@ import Train from "./Train";
 import Smoke from "./Smoke";
 import Fall from "./Fall";
 import Stars from "./Stars";
+import Finale from "./Finale";
 
 export default function Scene() {
   return (
@@ -26,6 +27,7 @@ export default function Scene() {
         <Room />
         <Cozy />
         <Stars />
+        <Finale />
         <Fall />
         <Smoke />
         <Train />

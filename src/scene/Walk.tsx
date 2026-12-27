@@ -4,6 +4,7 @@ import type { PerspectiveCamera } from "three";
 import { useStore } from "../store";
 import { isTrapped, useGame } from "../game";
 import { seat } from "./Train";
+import { ROOM_EYE, ROOM_START } from "./Finale";
 
 const EYE = -1.2;
 
@@ -50,14 +51,20 @@ export default function Walk() {
   const vy = useRef(0);
   const inside = useStore((s) => s.walking);
   const lift = useRef(0);
+  const escaping = useGame((s) => s.escaping);
 
   useEffect(() => {
     const cam = camera as PerspectiveCamera;
 
-    if (inside) cam.position.set(0, EYE, 2.1);
+    if (!inside && useGame.getState().escaping) {
+      useGame.getState().quit();
+    }
+
+    if (inside && escaping) cam.position.set(...ROOM_START);
+    else if (inside) cam.position.set(0, EYE, 2.1);
     else cam.position.set(0, 2, 11);
 
-    cam.rotation.set(inside ? 0 : -0.18, 0, 0);
+    cam.rotation.set(inside ? 0 : -0.18, escaping ? 0.54 : 0, 0);
     cam.fov = inside ? 70 : 45;
     cam.near = inside ? 0.02 : 0.1;
     cam.updateProjectionMatrix();
@@ -66,7 +73,7 @@ export default function Walk() {
     lift.current = 0;
     scroll.current = 0;
     useGame.setState({ riding: false });
-  }, [inside, camera]);
+  }, [inside, escaping, camera]);
 
   useEffect(() => {
     camera.rotation.order = "YXZ";
@@ -127,7 +134,8 @@ export default function Walk() {
   useFrame(({ clock }, delta) => {
     const k = keys.current;
     const walking = useStore.getState().walking;
-    const speed = walking ? 0.9 : 6;
+    const out = useGame.getState().escaping;
+    const speed = out ? 2.5 : walking ? 0.9 : 6;
     const dt = Math.min(delta, 0.1);
     if (walking && useGame.getState().riding) {
       camera.position.set(seat.x, EYE + 0.4, seat.z);
@@ -148,6 +156,22 @@ export default function Walk() {
 
     p.x += Math.sin(yaw) * fw + Math.cos(yaw) * side;
     p.z += Math.cos(yaw) * fw - Math.sin(yaw) * side;
+
+    if (out) {
+      if (k.has("Space") && p.y <= ROOM_EYE) vy.current = 1.6;
+
+      vy.current -= 5 * dt;
+      p.y = Math.max(ROOM_EYE, p.y + vy.current * dt);
+
+      const r = Math.hypot(p.x, p.z);
+      const c = Math.min(19, Math.max(1.8, r)) / (r || 1);
+
+      p.x *= c;
+      p.z *= c;
+      camera.rotation.z = 0;
+
+      return;
+    }
 
     const storm = walking && useStore.getState().weather === "blizzard";
     lift.current += ((storm ? 1 : 0) - lift.current) * Math.min(1, dt * 0.5);
