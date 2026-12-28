@@ -1,32 +1,48 @@
-# React + TypeScript + Vite
+# Snowglobe
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A cozy snowglobe builder (with a twist!).
+Decorate your village, shrink down inside it, but make sure you can make it out alive!
 
-Currently, two official plugins are available:
+[Play Snowglobe](https://snowglobe-kappa.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How to play
 
-## React Compiler
+- Decorate your village with trees, snowmen, lanterns and more.
+- Change the weather, and shake the globe.
+- Press `G` to shrink down and walk around inside.
+- Hit **Get trapped** and collect all 5 stars.
+- Don't get caught, or you drop your stars.
+- Break the glass and reach the fireplace.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A blizzard picks you up and swirls you around the globe, which is the only way to reach some of the stars. It also makes the nutcracker faster, and he flies too, so be careful.
 
-## Expanding the Oxlint configuration
+Hit Trap a friend to copy a link of your village. Whoever opens it has to escape your layout against the clock, and their own village stays saved.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Controls: `WASD` to walk, drag to look, `Space` to hop, `E` to ride the train.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Running locally
+
+Requires Node.js 20.19+ or 22.12+.
+
+```
+git clone https://github.com/4nav/snowglobe.git
+cd snowglobe
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the local address printed by Vite.
+
+## Built with
+
+- React
+- TypeScript
+- Vite
+- three.js (react-three-fiber, drei)
+- Zustand
+
+## Credits
+
+- 3D models: [Holiday Kit](https://kenney.nl/assets/holiday-kit) by Kenney (CC0)
+
+Built for Hack Club Terra W10 (whoa 2 weeks left)!
